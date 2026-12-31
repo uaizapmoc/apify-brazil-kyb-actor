@@ -60,22 +60,26 @@
     "city": {
       "title": "City (for local businesses or PNCP)",
       "type": "string",
+      "description": "City name used for local business discovery or Brazilian PNCP tenders.",
       "editor": "textfield"
     },
     "uf": {
       "title": "Brazil State Code (UF, e.g. SP, MG, RJ)",
       "type": "string",
+      "description": "Two-letter Brazilian state code (e.g. SP, MG, RJ) for PNCP or local searches.",
       "editor": "textfield"
     },
     "country": {
       "title": "Country (for search_local_businesses)",
       "type": "string",
+      "description": "Target country name for local business searches (e.g. Brazil, United States).",
       "default": "Brazil",
       "editor": "textfield"
     },
     "limit": {
       "title": "Max results",
       "type": "integer",
+      "description": "Maximum number of results to return (1 to 25).",
       "default": 10,
       "minimum": 1,
       "maximum": 25
