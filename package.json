@@ -1,0 +1,13 @@
+{
+  "name": "brazil-kyb-cnpj-inpi-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Apify Actor wrapper for Uai B2A Hub (Brazil KYB 73.3M CNPJ + INPI + PNCP + B2A Tools)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}
