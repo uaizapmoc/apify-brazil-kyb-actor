@@ -1,0 +1,85 @@
+{
+  "title": "Brazil KYB & B2A Tools Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Tool Mode",
+      "type": "string",
+      "description": "Choose which B2A / Brazil KYB tool to run.",
+      "enum": [
+        "data_enrich_br",
+        "global_kyb_enrich",
+        "inpi_marcas_search",
+        "pncp_licitacoes_search",
+        "b2a_readiness_audit",
+        "web_to_markdown",
+        "search_local_businesses"
+      ],
+      "default": "data_enrich_br",
+      "editor": "select"
+    },
+    "countryCode": {
+      "title": "Country Code (for global_kyb_enrich)",
+      "type": "string",
+      "description": "Official live registries supported: BR, FR, CO, UK, MX.",
+      "enum": ["BR", "FR", "CO", "UK", "MX"],
+      "default": "BR",
+      "editor": "select"
+    },
+    "cnpj": {
+      "title": "Brazil CNPJ (for data_enrich_br)",
+      "type": "string",
+      "description": "14-digit Brazilian company tax ID (e.g. 33000167000101).",
+      "editor": "textfield"
+    },
+    "domain": {
+      "title": "Company Domain or URL",
+      "type": "string",
+      "description": "Domain or URL (used by data_enrich_br, b2a_readiness_audit, web_to_markdown).",
+      "editor": "textfield"
+    },
+    "email": {
+      "title": "Corporate Email (optional)",
+      "type": "string",
+      "description": "Optional corporate email to validate syntax, disposable block, MX, SPF, and DMARC.",
+      "editor": "textfield"
+    },
+    "brandName": {
+      "title": "Trademark / Brand Name (for inpi_marcas_search)",
+      "type": "string",
+      "description": "Brand name to run PT-BR phonetic & exact clearance against Brazil INPI RPI.",
+      "editor": "textfield"
+    },
+    "keyword": {
+      "title": "Keyword / Niche (for PNCP tenders or local businesses)",
+      "type": "string",
+      "description": "Search term (e.g. software, cleaning, dentist).",
+      "editor": "textfield"
+    },
+    "city": {
+      "title": "City (for local businesses or PNCP)",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "uf": {
+      "title": "Brazil State Code (UF, e.g. SP, MG, RJ)",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "country": {
+      "title": "Country (for search_local_businesses)",
+      "type": "string",
+      "default": "Brazil",
+      "editor": "textfield"
+    },
+    "limit": {
+      "title": "Max results",
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 25
+    }
+  },
+  "required": ["mode"]
+}
