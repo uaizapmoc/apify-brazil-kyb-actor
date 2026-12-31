@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "KYB & B2A Enrichment Output",
+  "description": "Structured official registry records, passive DNS/MX/SPF/DMARC/SSL verification, INPI trademarks, live PNCP tenders, or B2A readiness audit results.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Dataset Results",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
