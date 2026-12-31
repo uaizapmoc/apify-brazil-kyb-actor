@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "brazil-global-kyb-inpi-mcp",
+  "title": "Brazil & Global KYB (BR, FR, CO, UK, MX) + INPI & B2A Tools",
+  "description": "Verify companies via official registries across 5 countries (Brazil 73.3M CNPJs, France INSEE, Colombia RUES, UK Companies House, Mexico DENUE), passive DNS/MX/SPF/DMARC/SSL, INPI trademarks, live PNCP tenders, and B2A readiness audits.",
+  "version": "1.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}
