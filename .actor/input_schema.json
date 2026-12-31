@@ -31,12 +31,14 @@
       "title": "Brazil CNPJ (for data_enrich_br)",
       "type": "string",
       "description": "14-digit Brazilian company tax ID (e.g. 33000167000101).",
+      "prefill": "33000167000101",
       "editor": "textfield"
     },
     "domain": {
       "title": "Company Domain or URL",
       "type": "string",
       "description": "Domain or URL (used by data_enrich_br, b2a_readiness_audit, web_to_markdown).",
+      "prefill": "petrobras.com.br",
       "editor": "textfield"
     },
     "email": {
