@@ -10,33 +10,36 @@ if (!apiKey) {
   throw new Error('Missing UAI_B2A_API_KEY environment secret in Apify Actor settings.');
 }
 
+const hasAnyEnrich = Boolean((input.cnpj || '').trim() || (input.domain || '').trim() || (input.email || '').trim());
+const cc = input.countryCode || 'BR';
+
 const payloadByMode = {
   data_enrich_br: {
-    cnpj: input.cnpj || '',
-    domain: input.domain || '',
+    cnpj: hasAnyEnrich ? (input.cnpj || '') : '33000167000101',
+    domain: hasAnyEnrich ? (input.domain || '') : 'petrobras.com.br',
     email: input.email || '',
   },
   global_kyb_enrich: {
-    country: input.countryCode || 'BR',
-    query: input.cnpj || input.keyword || input.brandName || '',
+    country: cc,
+    query: (input.cnpj || input.keyword || input.brandName || '').trim() || (cc === 'FR' ? 'doctolib' : cc === 'CO' ? 'bancolombia' : cc === 'UK' ? 'monzo' : cc === 'MX' ? 'oxxo' : '33000167000101'),
     domain: input.domain || '',
     email: input.email || '',
   },
   inpi_marcas_search: {
-    brand_name: input.brandName || input.keyword || '',
+    brand_name: input.brandName || input.keyword || 'Bravero',
     segment: input.keyword || '',
   },
   pncp_licitacoes_search: {
-    keyword: input.keyword || '',
-    uf: input.uf || '',
+    keyword: input.keyword || 'software',
+    uf: input.uf || 'MG',
     cidade: input.city || '',
     limit: Number(input.limit || 10),
   },
   b2a_readiness_audit: {
-    url: input.domain || '',
+    url: input.domain || 'https://b2a.uaidigital.com',
   },
   web_to_markdown: {
-    url: input.domain || '',
+    url: input.domain || 'https://b2a.uaidigital.com',
   },
   search_local_businesses: {
     city: input.city || 'Sao Paulo',
